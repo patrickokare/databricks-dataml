@@ -70,7 +70,8 @@ user_key = x.split('@')[0].lower()
 user_key = user_key.replace('.','_')
 user_key = user_key.replace('-','_')
 
-catalog = f"labs_{user_key}"
+# The derived name would be labs_<user_key>; this project uses one fixed catalog instead.
+catalog = "labs_helios"
 
 spark.sql(f"CREATE CATALOG IF NOT EXISTS {catalog}");
 spark.sql(f"USE CATALOG {catalog}");

@@ -32,6 +32,9 @@
 
 LAYERS = ["helios_raw", "helios_bronze", "helios_silver", "helios_gold", "helios_semantic"]
 
+# The catalog every lab uses. Set to None to go back to the per-user name, labs_<user>.
+HELIOS_CATALOG = "labs_helios"
+
 # COMMAND ----------
 
 # MAGIC %md
@@ -47,7 +50,7 @@ def helios_identity(verbose: bool = True) -> str:
     """Create (if needed) and select the student's catalog, schemas and landing Volume. Returns the catalog."""
     username = spark.sql("SELECT current_user()").first()[0]
     user_key = username.split("@")[0].replace(".", "_").replace("-", "_").lower()
-    catalog = f"labs_{user_key}"
+    catalog = HELIOS_CATALOG or f"labs_{user_key}"
 
     spark.sql(f"CREATE CATALOG IF NOT EXISTS {catalog}")
     spark.sql(f"USE CATALOG {catalog}")
